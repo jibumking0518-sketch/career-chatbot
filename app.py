@@ -98,7 +98,7 @@ if prompt:
                     answer = ask(history, prompt)
                 except Exception as e:
                     print("[Error]", e)
-                    answer = "지금은 답변을 가져오지 못했어요. 잠시 후 다시 시도해 주세요."
+                    answer = f"오류: {type(e).__name__}: {e}"
             st.markdown(answer)
         st.session_state.messages.append({"role": "assistant", "content": answer})
         st.rerun() if clicked else None
